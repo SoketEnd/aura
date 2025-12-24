@@ -11,6 +11,7 @@ class AppTheme {
   static late Color mainGreyColor;
   static late Color appBarColor;
   static late Color chatGreyColor;
+  static late Color messageBoxColor;
 
   static ThemeData darkTheme()
   {
@@ -21,11 +22,12 @@ class AppTheme {
     appBarColor = const Color.fromARGB(255, 33, 33, 33);
     mainYellowColor = const Color.fromARGB(255, 255, 250, 184);
     chatGreyColor = const Color.fromARGB(255, 169, 169, 169);
+    messageBoxColor = const Color.fromARGB(255, 30, 30, 30);
 
     return ThemeData(
       brightness: Brightness.dark,
       scaffoldBackgroundColor: mainGreyColor,
-      appBarTheme: AppBarTheme(backgroundColor: appBarColor),
+      appBarTheme: AppBarTheme(backgroundColor: appBarColor, surfaceTintColor: Colors.transparent),
       textTheme: ThemeData.dark().textTheme.apply(
         bodyColor: mainTextColor,
         displayColor: mainTextColor,
