@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:messenger/bloc/auth/auth_bloc.dart';
 import 'package:messenger/bloc/chats/chats_bloc.dart';
 import 'package:messenger/data/app_theme.dart';
+import 'package:messenger/services/chat_service.dart';
 import 'package:messenger/views/main_page.dart';
 
 enum AuthPage {
@@ -14,12 +15,14 @@ enum AuthPage {
 
 class LoginPage extends StatelessWidget {
 
+  final ChatService chatService;
+
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController codeController = TextEditingController();
   TextEditingController usernameController = TextEditingController();
 
-  LoginPage({super.key});
+  LoginPage({super.key,required this.chatService});
 
   void controllersReset()
   {
@@ -107,7 +110,8 @@ class LoginPage extends StatelessWidget {
           ElevatedButton(onPressed: (){
             FocusScope.of(context).unfocus();
             buttonFunction();
-            }, child: Text(buttonText,))
+          }, child: Text(buttonText,)),
+
         ],),
       )
     );
@@ -203,11 +207,10 @@ class LoginPage extends StatelessWidget {
                   children: [GestureDetector(onTap: () {
                     entry?.remove();
                     entry = null;
-                  }, child: Positioned.fill(child: Container(color: const Color.fromARGB(182, 0, 0, 0),))), OverlayWidget(context, entry)],
+                  }, child: Positioned.fill(child: Container(color: const Color.fromARGB(182, 0, 0, 0),))), 
+                  OverlayWidget(context, entry)],
                 ),);
                 Overlay.of(context).insert(entry!);
-
-              //  context.read<AuthBloc>().add(BackToEmail());
               }, icon: Icon(Icons.arrow_back_outlined))),
             );
           }
@@ -231,7 +234,7 @@ class LoginPage extends StatelessWidget {
           }
           else if(state is Authenticated)
           {
-            Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (context) => BlocProvider(create: (context) => ChatsBloc(), child: MainPage()),));
+            Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (context) => BlocProvider(create: (context) => ChatsBloc(baseUrl: "http://10.15.23.51:5235", chatService: chatService), child: MainPage(username: state.name, id: state.id, chatService: chatService,)),));
           }
         },
         child: Center(

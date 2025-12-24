@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:messenger/repository/user_repository.dart';
+import 'package:messenger/services/chat_service.dart';
 
 //
 //  EVENTS
@@ -63,7 +64,11 @@ class NewEmailState extends AuthState {
   NewEmailState({this.isVerifiedCode = false, String? errorMessage}) : super(errorMessage: errorMessage);
 }
 
-class Authenticated extends AuthState{}
+class Authenticated extends AuthState{
+  String name;
+  String id;
+  Authenticated({required this.name, this.id = ""});
+}
 
 
 //
@@ -78,8 +83,11 @@ bool isValidEmail(String email) {
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final String baseUrl;
+  String? jwtToken;
+  final ChatService chatService;
 
-  AuthBloc({required this.baseUrl}) : super(AuthInitial())
+
+  AuthBloc({required this.baseUrl, required this.chatService}) : super(AuthInitial())
   {
     UserRepository userRepository = UserRepository(baseUrl: baseUrl);
 
@@ -125,6 +133,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if(event.password.length < 8)
       {
         emit(NewEmailState(isVerifiedCode: true, errorMessage: "Пароль должен содержать минимум 8 символов"));
+        return;
       }
 
       if(event.username.length < 2)
@@ -138,7 +147,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       if(result.success == true)
       {
-        emit(Authenticated());
+        jwtToken = result.token;
+        chatService.connectToChat(jwtToken ?? "");
+        emit(Authenticated(name: event.username));
       }
       else
       {
@@ -159,7 +170,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       if(result.success)
       {
-        emit(Authenticated());
+        jwtToken = result.token;
+        chatService.connectToChat(jwtToken ?? "");
+        emit(Authenticated(name: result.username, id: result.id));
       }
       else
       {
