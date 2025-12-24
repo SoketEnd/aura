@@ -106,7 +106,7 @@ class LoginPage extends StatelessWidget {
           Text(widgetLabel, style: TextStyle(fontSize: 20),),
           SizedBox(height: 10,),
           AuthInputField(text: inputText, controller: controller, isPassword: isObscured),
-          SizedBox(height: 10,),
+          SizedBox(height: 10,),/*
           ElevatedButton(onPressed: (){
             FocusScope.of(context).unfocus();
             buttonFunction();
