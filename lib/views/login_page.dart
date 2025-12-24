@@ -110,19 +110,7 @@ class LoginPage extends StatelessWidget {
           ElevatedButton(onPressed: (){
             FocusScope.of(context).unfocus();
             buttonFunction();
-          }, child: Text(buttonText,)),*/ // ! Открыть для релиза
-
-          // ! Удалить для релиза
-          ElevatedButton(onPressed: (){
-            FocusScope.of(context).unfocus();
-            context.read<AuthBloc>().add(EnterPasswordEvent("eriktumanyan55@mail.ru", "erik2498"));
-          }, child: Text("Эрик 1")),
-
-          ElevatedButton(onPressed: (){
-            FocusScope.of(context).unfocus();
-            context.read<AuthBloc>().add(EnterPasswordEvent("eriktumanyan55@gmail.com", "erik1428"));
-          }, child: Text("Эрик 2")),
-
+          }, child: Text(buttonText,)),
 
         ],),
       )
@@ -223,8 +211,6 @@ class LoginPage extends StatelessWidget {
                   OverlayWidget(context, entry)],
                 ),);
                 Overlay.of(context).insert(entry!);
-
-              //  context.read<AuthBloc>().add(BackToEmail());
               }, icon: Icon(Icons.arrow_back_outlined))),
             );
           }
