@@ -1,12 +1,20 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:messenger/bloc/chats/messages_bloc.dart';
 import 'package:messenger/data/app_theme.dart';
+import 'package:messenger/services/chat_service.dart';
+import 'package:messenger/views/messages_page.dart';
 
 class ChatWidget extends StatelessWidget {
   String title = "";
   String lastMessage = "";
   String? avatarUrl;
+  final String chatId;
+  final ChatService chatService;
 
-  ChatWidget({super.key, required this.title, this.lastMessage = "", this.avatarUrl});
+  ChatWidget({super.key, required this.title, required this.chatId, this.lastMessage = "", this.avatarUrl, required this.chatService});
 
   Widget ChatFront()
   {
@@ -28,6 +36,10 @@ class ChatWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(behavior: HitTestBehavior.opaque,
+      onTap: () {
+        //  Переход на страницу сообщений
+        Navigator.push(context, MaterialPageRoute<void>(builder: (context) => MessagesPage(chatId: chatId, oponnentUsername: title, avatarUrl: avatarUrl, chatService: chatService,),));
+      },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start,
         children: [
